@@ -1,0 +1,14 @@
+@HOST = http://localhost:3000
+
+###
+GET {{HOST}}/api/autores
+
+###
+POST {{HOST}}/api/autores
+Content-Type: application/json
+
+{
+    "nombre": "Luis de la Fuente",
+    "email": "lussiifuen@gmail.com",
+    "imagen": "luis-dlf-retrato.jpg"
+}
