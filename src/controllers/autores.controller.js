@@ -25,4 +25,31 @@ const createAutor = async (req, res) => {
     }
 };
 
-module.exports = {getAllAutores, createAutor}
+const getPostsByAutor = async(req, res) => {
+    try {
+
+        const {id} = req.params;
+
+        const [rows] = await db.query(`
+            
+            SELECT 
+            p.id,
+            p.titulo,
+            p.descripcion,
+            p.fecha_creacion,
+            p.categoria
+            FROM posts p
+            WHERE p.autor_id = ?
+            `,
+            [id]);
+
+            res.json(rows);
+
+    } catch(error) {
+        res.status(500).json({
+            message: error.message
+        })
+    }
+}
+
+module.exports = {getAllAutores, createAutor, getPostsByAutor}
