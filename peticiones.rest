@@ -1,0 +1,44 @@
+@HOST = http://localhost:3000
+
+
+// OBTENER TODOS LOS AUTORES
+###
+GET {{HOST}}/api/autores
+
+
+// OBTENER LOS POSTS DE UN AUTOR
+###
+GET {{HOST}}/api/autores/1/posts
+
+###
+GET {{HOST}}/api/autores/2/posts
+
+
+// CREAR UN NUEVO AUTOR
+###
+POST {{HOST}}/api/autores
+Content-Type: application/json
+
+{
+    "nombre": "Luis de las Fuentes",
+    "email": "lussiifuentecillas@gmail.com",
+    "imagen": "luis-dlfs-retrato.jpg"
+}
+
+
+// OBTENER TODOS LOS POSTS
+###
+GET {{HOST}}/api/posts
+
+
+// CREAR UN NUEVO POST
+### 
+POST {{HOST}}/api/posts
+Content-Type: application/json
+
+{
+    "titulo": "Este es un post añadido",
+    "descripcion": "Este es el contenido del nuevo post añadido",
+    "categoria": "pruebas y errores",
+    "autor_id": 1
+}
